@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple organizer for music production beats.">
+  <title>Beat Tracker | Music Production Organizer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div>
+        <h1>BEAT TRACKER</h1>
+        <p>Music Production Organizer</p>
+      </div>
+      <div class="header-mark" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    </header>
+
+    <main class="main-layout">
+      <section class="panel add-panel" aria-labelledby="add-heading">
+        <h2 id="add-heading">ADD A NEW BEAT</h2>
+
+        <form id="beat-form" novalidate>
+          <div class="form-field">
+            <label for="beat-name">Beat name <span aria-hidden="true">*</span></label>
+            <input id="beat-name" name="beatName" type="text"
+              placeholder="Enter beat name" required>
+            <p class="field-error" id="name-error" hidden>Please enter a beat name.</p>
+          </div>
+
+          <div class="form-field">
+            <label for="beat-bpm">BPM</label>
+            <input id="beat-bpm" name="bpm" type="number" min="30" max="300"
+              placeholder="Enter BPM">
+            <p class="field-hint">Optional. Enter a number from 30 to 300.</p>
+            <p class="field-error" id="bpm-error" hidden>Please enter a valid BPM between 30 and 300.</p>
+          </div>
+
+          <div class="form-field">
+            <label for="musical-key">Musical key</label>
+            <select id="musical-key" name="musicalKey">
+              <option value="">Select musical key</option>
+              <option>C Major</option><option>C Minor</option>
+              <option>C# Major</option><option>C# Minor</option>
+              <option>D Major</option><option>D Minor</option>
+              <option>D# Major</option><option>D# Minor</option>
+              <option>E Major</option><option>E Minor</option>
+              <option>F Major</option><option>F Minor</option>
+              <option>F# Major</option><option>F# Minor</option>
+              <option>G Major</option><option>G Minor</option>
+              <option>G# Major</option><option>G# Minor</option>
+              <option>A Major</option><option>A Minor</option>
+              <option>A# Major</option><option>A# Minor</option>
+              <option>B Major</option><option>B Minor</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="beat-genre">Genre</label>
+            <select id="beat-genre" name="genre">
+              <option value="">Select genre</option>
+              <option>Afrobeats</option>
+              <option>Drill</option>
+              <option>Hip Hop</option>
+              <option>R&amp;B</option>
+              <option>Trap</option>
+              <option>Lo-fi</option>
+              <option>Pop</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="beat-notes">Lyrics / Notes</label>
+            <textarea id="beat-notes" name="notes" rows="4"
+              placeholder="Write notes..."></textarea>
+          </div>
+
+          <div class="form-message success-message" id="form-success"
+            hidden role="status" aria-live="polite">Beat added successfully!</div>
+
+          <div class="form-message error-message" id="form-error"
+            hidden role="alert">Something went wrong. Please check the information and try again.</div>
+
+          <button class="button button-primary form-submit"
+            id="submit-button" type="submit">+ ADD BEAT</button>
+        </form>
+      </section>
+
+      <section class="panel collection-panel" aria-labelledby="collection-heading">
+        <div class="collection-heading-row">
+          <h2 id="collection-heading">MY COLLECTION</h2>
+          <p class="beat-count" id="beat-count">0 beats</p>
+        </div>
+
+        <div class="search-field">
+          <label class="visually-hidden" for="beat-search">Search beats by name</label>
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="beat-search" type="search" placeholder="Search beats by name...">
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-field">
+            <label class="visually-hidden" for="genre-filter">Filter by genre</label>
+            <select id="genre-filter">
+              <option value="all">Genre: All</option>
+              <option>Afrobeats</option><option>Drill</option>
+              <option>Hip Hop</option><option>R&amp;B</option>
+              <option>Trap</option><option>Lo-fi</option>
+              <option>Pop</option><option>Other</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label class="visually-hidden" for="status-filter">Filter by status</label>
+            <select id="status-filter">
+              <option value="all">Status: All</option>
+              <option>Idea</option>
+              <option>In Progress</option>
+              <option>Recorded</option>
+              <option>Finished</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="collection-feedback success-message" id="collection-success"
+          hidden role="status" aria-live="polite">Status updated.</div>
+
+        <div class="collection-feedback error-message" id="collection-error"
+          hidden role="alert">The saved collection could not be read.</div>
+
+        <div class="beat-list" id="beat-list" aria-live="polite">
+          <div class="empty-state" id="empty-state">
+            <h3>No beats yet.</h3>
+            <p>Add your first beat!</p>
+          </div>
+
+          <div class="no-results-state" id="no-results-state" hidden>
+            <h3>No beats found.</h3>
+            <p>Try changing your search or filters.</p>
+          </div>
+        </div>
+
+        <div class="collection-footer">
+          <button class="button button-text" id="clear-filters" type="button">Clear Filters</button>
+          <button class="button button-dark" id="clear-all" type="button">Clear All</button>
+        </div>
+      </section>
+    </main>
+
+<template id="beat-card-template">
+  <article class="beat-card">
+    <div class="beat-card-main">
+      <div class="beat-card-title-row">
+        <h3 class="beat-name"></h3>
+
+        <select class="beat-status" aria-label="Beat status">
+          <option value="Idea">Idea</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Recorded">Recorded</option>
+          <option value="Finished">Finished</option>
+        </select>
+      </div>
+
+      <p class="beat-details"></p>
+      <p class="beat-notes"></p>
+    </div>
+
+    <div class="beat-actions">
+      <button class="button button-small edit-button" type="button">
+        Edit
+      </button>
+
+      <button class="button button-small delete-button" type="button">
+        Delete
+      </button>
+    </div>
+  </article>
+</template>
+
+    <footer class="site-footer">
+      <p>Beat Tracker · Music Production Organizer</p>
+    </footer>
+  </div>
+</body>
+</html>
